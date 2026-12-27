@@ -272,6 +272,8 @@ function activeModels(){
   const out=allModels().filter(m=>cfg.active[m.key]);
   const seen={};out.forEach(m=>{seen[m.prov]=(seen[m.prov]||0)+1});
   out.forEach(m=>{m.name=seen[m.prov]>1?(m.pname+" · "+short(m)):m.pname});
+  // one colour per model in the room: no two visible answers share a palette colour
+  if(out.length<=PALETTE.length)out.forEach((m,i)=>{m.color=PALETTE[i%PALETTE.length]});
   return out;
 }
 function textModels(){return activeModels().filter(m=>m.cap!=="image")}
@@ -378,6 +380,9 @@ function initialsOf(name){
 function inkOf(c){return String(c).replace(/^(hsl\(\d+ \d+% )\d+%\)$/,"$134%)")}
 function shortName(n){const t=String(n||"موديل");const p=t.split("·");return (p.length>1?p[p.length-1]:t).trim()}
 function colorOf(h){
+  const act=activeModels();
+  const a=h.prov?act.find(x=>x.key===keyOf(h.prov,h.model)):null;
+  if(a&&a.color)return a.color;
   const m=h.prov?allModels().find(x=>x.key===keyOf(h.prov,h.model)):null;
   if(m&&m.color)return m.color;
   return modelColor({id:h.model||h.name||"m",name:h.name||"m"});
