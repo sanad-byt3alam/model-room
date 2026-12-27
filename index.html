@@ -22,37 +22,37 @@
   --line:#e7e4df; --line2:#f0eeea;
   --accent:#0e7c66; --accent-soft:#e7f2ee;
   --err:#b4231f; --ok:#1f7a4d;
-  --m16:16px; --r18:18px;
+  --m16:20px; --r18:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--paper)}
 body{color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
   font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
-#app{max-width:720px;margin:0 auto;height:100dvh;display:grid;grid-template-rows:56px 1fr auto;overflow:hidden}
+#app{max-width:720px;margin:0 auto;height:100dvh;display:grid;grid-template-rows:60px auto 1fr auto;overflow:hidden}
 
 /* header: 56 */
-header{height:56px;display:flex;align-items:center;gap:10px;padding:0 var(--m16);
+header{height:60px;display:flex;align-items:center;gap:10px;padding:0 var(--m16);
   background:rgba(250,249,247,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line2);
   position:relative;z-index:20}
 header .title{min-width:0;flex:1}
-header h1{margin:0;font-size:15px;font-weight:600;letter-spacing:0}
-header .state{margin:0;font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1{margin:0;font-size:17px;font-weight:700;letter-spacing:0}
+header .state{margin:2px 0 0;font-size:12px;font-weight:500;color:#6F6961;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #roomBtn{display:flex;align-items:center;gap:5px;background:var(--surface);border:1px solid var(--line);
-  color:var(--ink);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12.5px;font-weight:500;
-  cursor:pointer;min-height:32px}
+  color:var(--ink);border-radius:17px;padding:0 12px;font-family:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;height:34px}
 #roomBtn .n{color:var(--accent);font-weight:600}
 #stopBtn{background:transparent;border:1px solid var(--err);color:var(--err);border-radius:999px;
   padding:6px 11px;font-family:inherit;font-size:12px;min-height:32px;cursor:pointer}
 
 /* thread column 358 = 390 - 32 */
-main{overflow-y:auto;overscroll-behavior:contain;padding:12px var(--m16) 8px}
-.wrap{max-width:358px;margin:0 auto}
+main{overflow-y:auto;overscroll-behavior:contain;padding:16px var(--m16) 8px}
+.wrap{max-width:350px;margin:0 auto}
 .day{text-align:center;font-size:11.5px;color:var(--ink3);margin:6px 0 14px}
 
 /* user message: max 78%, r18, 6 trailing corner */
 .ume{display:flex;justify-content:flex-end;margin-bottom:16px}
-.ume .b{max-width:78%;background:var(--accent);color:#fff;padding:9px 14px;border-radius:18px 18px 6px 18px;
-  font-size:15.5px;line-height:1.65;overflow-wrap:anywhere}
+.ume .b{max-width:78%;background:var(--accent);color:#fff;padding:10px 14px;border-radius:16px 16px 6px 16px;
+  font-size:15px;line-height:24px;overflow-wrap:anywhere}
 
 /* assistant group */
 .group{margin-bottom:18px}
@@ -97,20 +97,23 @@ main{overflow-y:auto;overscroll-behavior:contain;padding:12px var(--m16) 8px}
 .note{text-align:center;font-size:12px;color:var(--ink3);margin:4px 0 14px}
 
 /* ===== group chat thread ===== */
-.msg{display:flex;gap:9px;margin:0 0 14px;align-items:flex-start;animation:in .18s ease-out both}
-.msg .av{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:9px;font-weight:600;
-  color:#fff;flex:0 0 auto;margin-top:3px;letter-spacing:.2px}
+.msg{display:flex;gap:8px;margin:0;align-items:flex-start;animation:in .18s ease-out both}
+.msg + .msg{margin-top:14px;padding-top:14px;border-top:1px solid #EFEBE5}
+.msg + .ume{margin-top:20px}
+.msg .av{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:10px;font-weight:600;
+  color:#fff;flex:0 0 auto;margin-top:2px;letter-spacing:.2px}
 .msg .body{flex:1;min-width:0}
-.msg .head{display:flex;align-items:baseline;gap:7px;margin-bottom:1px}
-.msg .nm{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.msg .head{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.msg .nm{font-size:13px;font-weight:600;color:#1A1714;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
 .msg .tag{font-size:10.5px;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:0 7px;line-height:1.7}
 .msg .lat{font-size:10.5px;color:var(--ink3);margin-inline-start:auto;flex:0 0 auto}
-.msg .txt{font-size:14.5px;line-height:1.8;color:var(--ink);overflow-wrap:anywhere}
+.msg .time{font-size:11px;color:#6F6961;margin-inline-start:auto;flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.msg .txt{font-size:15px;line-height:24px;color:#1A1714;max-width:320px;overflow-wrap:anywhere}
 .msg .txt.clamp{display:-webkit-box;-webkit-line-clamp:14;-webkit-box-orient:vertical;overflow:hidden}
 .msg .txt p{margin:0 0 8px}.msg .txt p:last-child{margin:0}
-.msg .txt pre{background:#f5f3f0;border-radius:10px;padding:9px;overflow-x:auto;direction:ltr;text-align:left;font-size:12.5px}
-.msg .txt code{background:#f5f3f0;border-radius:5px;padding:1px 4px;font-size:12.5px;direction:ltr;display:inline-block}
-.msg .txt img{width:100%;border-radius:12px;display:block;margin:2px 0 6px}
+.msg .txt pre{background:#f5f3f0;border-radius:12px;padding:9px;overflow-x:auto;direction:ltr;text-align:left;font-size:12.5px}
+.msg .txt code{background:#f5f3f0;border-radius:6px;padding:1px 4px;font-size:12.5px;direction:ltr;display:inline-block}
+.msg .txt img{width:100%;border-radius:16px;display:block;margin:2px 0 6px}
 .msg.err .nm{color:var(--err)}
 .msg.err .txt{color:var(--err)}
 .msg.typing .av{opacity:.6}
@@ -126,16 +129,16 @@ main{overflow-y:auto;overscroll-behavior:contain;padding:12px var(--m16) 8px}
   font-size:10.5px;padding:0 8px;line-height:1.8;cursor:pointer;margin-inline-start:auto}
 
 /* composer 52..168, r26 */
-footer{padding:8px var(--m16) calc(10px + env(safe-area-inset-bottom))}
-.bar{display:flex;gap:8px;align-items:flex-end;background:var(--surface);border:1px solid var(--line);
-  border-radius:26px;padding:6px 6px 6px 10px;min-height:52px}
-textarea{flex:1;background:transparent;border:0;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.6;
-  resize:none;max-height:156px;min-height:40px;padding:7px 4px;outline:none}
-textarea::placeholder{color:var(--ink3)}
-#sendBtn,#stopInline{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;
+footer{padding:10px var(--m16) calc(10px + env(safe-area-inset-bottom))}
+.bar{display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid #E9E4DE;
+  border-radius:28px;padding:8px;min-height:56px;box-shadow:0 2px 8px rgba(26,23,20,.06)}
+textarea{flex:1;background:transparent;border:0;color:var(--ink);font-family:inherit;font-size:16px;line-height:1.5;
+  resize:none;max-height:156px;min-height:40px;padding:8px 6px;outline:none;text-align:right;direction:rtl}
+textarea::placeholder{color:#8B857D;text-align:right;direction:rtl}
+#sendBtn,#stopInline{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;
   cursor:pointer;flex:0 0 auto}
 #sendBtn{background:var(--accent);color:#fff}
-#sendBtn span{width:36px;height:36px;display:grid;place-items:center;font-size:18px;font-weight:600}
+#sendBtn span{width:40px;height:40px;display:grid;place-items:center;font-size:18px;font-weight:500;line-height:1}
 #sendBtn:disabled{opacity:.35}
 
 /* mention */
@@ -167,22 +170,27 @@ textarea::placeholder{color:var(--ink3)}
 .draw{font-size:10px;color:#6b4fa8;background:#efeaf8;border-radius:6px;padding:1px 6px;margin-inline-start:6px}
 .done{width:100%;margin-top:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink);
   border-radius:14px;padding:13px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:48px}
-.empty{padding:16vh 4px 0;text-align:center}
-.empty h2{font-size:18px;font-weight:600;margin:0 0 8px}
-.empty p{color:var(--ink2);font-size:14px;margin:0 auto;max-width:300px;line-height:1.9}
+.empty{padding:0 4px;min-height:64vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.emptyAv{display:flex;justify-content:center;gap:8px;margin-top:24px}
+.emptyAv .av{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-size:10px;
+  font-weight:600;color:#fff;letter-spacing:.2px}
+.empty h2{font-size:20px;font-weight:700;margin:0 0 8px;color:#1A1714}
+.empty p{color:#6F6961;font-size:14px;margin:0 auto;max-width:300px;line-height:1.7}
 .empty .k{color:var(--accent);font-weight:600}
 
 /* ---- pwa: install + offline bars ---- */
-#app{grid-template-rows:56px auto 1fr auto}
+#app{grid-template-rows:60px auto 1fr auto}
 #bars{display:flex;flex-direction:column;background:var(--surface)}
-#bars>div{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:12.5px;
-  width:100%;max-width:720px;margin:0 auto;border-bottom:1px solid var(--line2);color:var(--ink2)}
+#bars>div{display:flex;align-items:center;gap:12px;height:48px;padding:0 var(--m16);font-size:14px;
+  width:100%;max-width:720px;margin:0 auto;background:#fff;border-bottom:1px solid #EFEBE5;color:#1A1714}
 #bars>div.hide{display:none}
 #bars .grow{flex:1;min-width:0}
-#bars button{font-family:inherit;font-size:12.5px;border-radius:999px;min-height:30px;padding:5px 12px;
-  border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+#bars button{font-family:inherit;font-size:13px;border-radius:16px;height:32px;padding:0 14px;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;flex:0 0 auto}
 #bars button.pri{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
-#bars button.x{border:0;background:transparent;color:var(--ink3);padding:0 2px;font-size:19px;min-height:24px;line-height:1}
+#bars .ib-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bars button.x{border:0;background:transparent;color:#8B857D;width:24px;height:24px;padding:0;
+  font-size:18px;line-height:1;margin-inline-end:-4px}
 </style>
 </head>
 <body>
@@ -197,9 +205,9 @@ textarea::placeholder{color:var(--ink3)}
   </header>
 
   <div id="bars">
-    <div id="offlineBar" class="hide"><span class="grow">مفيش نت — الغرفة محفوظة على جهازك، والردود هتيجي لما النت يرجع.</span></div>
+    <div id="offlineBar" class="hide"><span class="grow ib-text">مفيش نت — الغرفة محفوظة على جهازك، والردود هتيجي لما النت يرجع.</span></div>
     <div id="installBar" class="hide">
-      <span class="grow">ثبّت الغرفة على شاشتك</span>
+      <span class="grow ib-text">ثبّت الغرفة على شاشتك</span>
       <button id="ibGo" class="pri">تثبيت</button>
       <button id="ibX" class="x" aria-label="إخفاء">×</button>
     </div>
@@ -209,7 +217,7 @@ textarea::placeholder{color:var(--ink3)}
 
   <footer>
     <div class="bar">
-      <textarea id="input" rows="1" placeholder="اكتب رسالتك…"></textarea>
+      <textarea id="input" rows="1" placeholder="اكتب رسالتك"></textarea>
       <button id="sendBtn"><span>↑</span></button>
     </div>
   </footer>
@@ -242,17 +250,18 @@ function md(s){
   h=h.replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>");
   return h;
 }
-function modelColor(m){const s=String(m.id||m.name||"");let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;
-  return "hsl("+h+" 62% 66%)"}
+const PALETTE=["#0E7C66","#75218C","#B45309","#1D4ED8","#9F1239"];
+function modelColor(m){const s=String((m&&(m.id||m.name))||"m");let h=0;
+  for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return PALETTE[h%PALETTE.length]}
 function initials(m){
   const w=String(m.label||m.id||"?").replace(/[^A-Za-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
   return ((w[0]||"?")[0]+((w[1]||"")[0]||"")).toUpperCase();
 }
 function allModels(){
-  const out=[];
+  const out=[];let ci=0;
   for(const p of CATALOG){ if(!p.ready)continue;
     for(const m of (p.models||[])) out.push({prov:p.id,pname:p.name,id:m.id,label:m.label||m.id,cap:p.cap||"text",
-      key:keyOf(p.id,m.id),free:m.free!==false,color:modelColor(m),ini:initials(m)});
+      key:keyOf(p.id,m.id),free:m.free!==false,color:PALETTE[(ci++)%PALETTE.length],ini:initials(m)});
   }
   return out;
 }
@@ -358,6 +367,8 @@ const typing={};
 function setTyping(m,on){if(on)typing[m.key]={m};else delete typing[m.key];paint()}
 
 function latency(ms){return ms?((ms/1000).toFixed(1)+"ث"):""}
+function clockTime(ts){const d=new Date(ts||Date.now());let h=d.getHours();
+  const m=String(d.getMinutes()).padStart(2,"0");const suf=h<12?"ص":"م";h=h%12||12;return h+":"+m+" "+suf}
 function initialsOf(name){
   const w=String(name||"?").replace(/[^\p{L}\p{N} ]/gu," ").trim().split(/\s+/).filter(Boolean);
   const a=w.filter(x=>/^\p{L}/u.test(x));
@@ -393,7 +404,7 @@ function modelRow(h){
   const nm=el("div","nm",esc(shortName(h.name)));nm.style.color=inkOf(c);nm.title=h.name||"";
   head.appendChild(nm);
   if(h.stage)head.appendChild(el("span","tag",esc(h.stage)));
-  if(h.ms)head.appendChild(el("span","lat",latency(h.ms)));
+  head.appendChild(el("span","time",esc(clockTime(h.ts))));
   body.appendChild(head);
   const txt=el("div","txt"+(h.img?"":" clamp"));
   if(h.img){
@@ -435,9 +446,11 @@ function paint(){
   const atBottom=sc.scrollHeight-sc.scrollTop-sc.clientHeight<80;
   box.innerHTML="";
   if(!history.length){
+    const avs=activeModels().slice(0,4).map(m=>`<span class="av" style="background:${m.color}">${esc(m.ini)}</span>`).join("");
     box.appendChild(el("div","empty",`<h2>الغرفة فاضية</h2>
       <p>اكتب رسالتك والغرفة كلها هترد عليك في نفس الشات.<br>
-      عايز واحد بس يرد؟ اكتب <span class="k">@اسمه</span> في أول الرسالة.</p>`));
+      عايز واحد بس يرد؟ اكتب <span class="k">@اسمه</span> في أول الرسالة.</p>
+      ${avs?`<div class="emptyAv">${avs}</div>`:""}`));
   }
   for(const h of history){
     if(h.role==="note"){box.appendChild(el("div","note",h.text));continue}
@@ -712,7 +725,7 @@ function paintOffline(){
   const off=!navigator.onLine;
   $("#offlineBar").classList.toggle("hide",!off);
   const box=$("#input");
-  box.placeholder=off?"مفيش نت — الرسالة تتبعت لما يرجع":"اكتب رسالتك…";
+  box.placeholder=off?"مفيش نت — الرسالة تتبعت لما يرجع":"اكتب رسالتك";
 }
 addEventListener("online",()=>{paintOffline();paintInstall()});
 addEventListener("offline",paintOffline);
