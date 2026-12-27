@@ -707,7 +707,7 @@ function paintInstall(){
   bar.classList.add("hide");
 }
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;paintInstall()});
-addEventListener("appinstalled",()=>{installEvt=null;$("#installBar").classList.add("hide")});
+addEventListener("appinstalled",()=>{installEvt=null;paintInstall()});
 function paintOffline(){
   const off=!navigator.onLine;
   $("#offlineBar").classList.toggle("hide",!off);
@@ -718,9 +718,9 @@ addEventListener("online",()=>{paintOffline();paintInstall()});
 addEventListener("offline",paintOffline);
 $("#ibGo").onclick=async()=>{
   if(installEvt){
-    try{installEvt.prompt();const r=await installEvt.userChoice;
-      if(r&&r.outcome==="accepted")$("#installBar").classList.add("hide")}catch(e){}
-    installEvt=null;return;
+    const ev=installEvt;installEvt=null;
+    try{ev.prompt();await ev.userChoice}catch(e){}
+    paintInstall();return;
   }
   note("من سفاري: زرار المشاركة ← «إضافة إلى الشاشة الرئيسية».");
 };
