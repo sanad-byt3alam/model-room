@@ -194,7 +194,7 @@ const S={get(k,d){try{const v=localStorage.getItem("room."+k);return v?JSON.pars
          set(k,v){try{localStorage.setItem("room."+k,JSON.stringify(v))}catch(e){}},
          del(k){try{localStorage.removeItem("room."+k)}catch(e){}}};
 const API=(/pages\.dev$/.test(location.hostname)||location.hostname==="localhost"||location.hostname==="127.0.0.1")?"":"https://model-room-1is.pages.dev";
-const api=(p,o)=>fetch(API+p,o);
+const apiFetch=(p,o)=>fetch(API+p,o);
 let CATALOG=[];
 let cfg=Object.assign({active:{},manager:null,rounds:2,turns:2,mode:"all",compare:false},S.get("cfg",{}));
 let history=S.get("history",[]);
@@ -251,7 +251,7 @@ async function api(model,messages,opt){
   const timer=setTimeout(()=>{try{ctrl.abort()}catch(e){}},45000);
   let r;
   try{
-    r=await api("/api/chat",{method:"POST",headers:{"content-type":"application/json"},
+    r=await apiFetch("/api/chat",{method:"POST",headers:{"content-type":"application/json"},
       body:JSON.stringify({provider:model.prov,model:model.id,messages,
         max_tokens:opt.maxTokens||1400,temperature:opt.temperature??0.8}),signal:ctrl.signal});
   }catch(e){clearTimeout(timer);
@@ -667,7 +667,7 @@ function showMention(q){
 
 /* ---------- boot ---------- */
 async function loadCatalog(){
-  try{ const r=await api("/api/models"); const d=await r.json(); CATALOG=d.providers||[]; }
+  try{ const r=await apiFetch("/api/models"); const d=await r.json(); CATALOG=d.providers||[]; }
   catch(e){ CATALOG=[]; }
   if(!Object.keys(cfg.active||{}).length){
     for(const p of CATALOG){
