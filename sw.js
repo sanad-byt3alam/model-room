@@ -2,7 +2,7 @@
    Caches the shell so the app opens instantly, and gives a sane page when offline.
    API calls and fonts are never cached: they always go to the network. */
 
-const BUILD = "2026-12-27T21:23";
+const BUILD = "2026-12-27T22:38";
 const V = "room-" + BUILD;
 const SHELL = [
   "./",
@@ -11,6 +11,7 @@ const SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
+  "./icons/icon-1024.png",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png"
 ];
